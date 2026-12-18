@@ -2,7 +2,7 @@
 
 One offline 3D game with a living globe, a creation campaign, a working ranch, a winter survival story and a delivery career. All modes share the same launcher.
 
-[Download the complete game folder](https://github.com/259a/snowline-dispatch/releases/download/full-project-v1/God-Complex-Full-Project.zip) · [Play guide](Read%20me.txt) · [Source code](Source/) · [Full screenshot archive](Source/Tests/)
+[Download the complete game folder](https://github.com/259a/god-complex-the-first-garden/releases/download/full-project-v1/God-Complex-Full-Project.zip) · [Play guide](Read%20me.txt) · [Source code](Source/) · [Full screenshot archive](Source/Tests/)
 
 Extract the ZIP and open **God Complex.html** in Chrome or Edge. To play without downloading development files, open [God Complex.html](God%20Complex.html) on GitHub, click **Download raw file**, and open that file locally.
 
