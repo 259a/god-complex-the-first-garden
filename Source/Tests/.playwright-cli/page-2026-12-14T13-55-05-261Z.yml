@@ -1,0 +1,35 @@
+- generic:
+  - main:
+    - generic:
+      - generic: Genesis / 01
+      - generic [ref=e2]:
+        - heading "GOD COMPLEX" [level=1] [ref=e3]: GODCOMPLEX
+        - generic [ref=e4]: The First Garden
+        - generic [ref=e5]:
+          - button "Campaign" [active] [ref=e6] [cursor=pointer]
+          - button "Free creation" [ref=e9] [cursor=pointer]
+          - button "Field guide" [ref=e12] [cursor=pointer]
+      - generic: Vol. I / The living archipelago
+    - generic:
+      - button "Mute" [ref=e15] [cursor=pointer]
+      - button "Fullscreen" [ref=e18] [cursor=pointer]
+    - article [ref=e22]:
+      - generic [ref=e23]: Campaign
+      - heading "The archipelago" [level=2] [ref=e24]
+      - separator [ref=e25]
+      - generic [ref=e26]: Island 01
+      - heading "First light" [level=3] [ref=e27]
+      - paragraph [ref=e28]: Awaken two stones before the last sunset.
+      - button "Begin First light" [ref=e29] [cursor=pointer]
+      - separator [ref=e30]
+      - generic [ref=e31]: Island 02
+      - heading "The long thirst" [level=3] [ref=e32]
+      - paragraph [ref=e33]: Awaken three stones. Drought scorches unprotected meadows.
+      - generic [ref=e34]: Locked
+      - separator [ref=e35]
+      - generic [ref=e36]: Island 03
+      - heading "White silence" [level=3] [ref=e37]
+      - paragraph [ref=e38]: Awaken three stones and keep both lineages alive until winter ends.
+      - generic [ref=e39]: Locked
+      - separator [ref=e40]
+      - button "Back" [ref=e41] [cursor=pointer]

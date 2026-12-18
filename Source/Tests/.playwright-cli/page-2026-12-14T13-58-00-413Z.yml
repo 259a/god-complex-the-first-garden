@@ -1,0 +1,66 @@
+- generic [active]:
+  - main:
+    - generic:
+      - generic [ref=f1e58]:
+        - generic [ref=f1e214]: Island 02 • 0 / 3 stones
+        - heading "The long thirst" [level=3] [ref=f1e215]
+        - paragraph [ref=f1e216]: Awaken three stones and survive two droughts.
+        - generic [ref=f1e217]: Spring · Day 1 · 10:00
+        - text: Drought in 28s
+      - generic [ref=f1e63]:
+        - generic [ref=f1e218]:
+          - generic [ref=f1e219]: Essence
+          - strong [ref=f1e220]: "90"
+        - generic [ref=f1e221]:
+          - generic [ref=f1e222]: Ivory
+          - strong [ref=f1e223]: "16"
+        - generic [ref=f1e224]:
+          - generic [ref=f1e225]: Ember
+          - strong [ref=f1e226]: "16"
+        - generic [ref=f1e227]:
+          - generic [ref=f1e228]: Gen
+          - strong [ref=f1e229]: "1"
+        - generic [ref=f1e230]:
+          - generic [ref=f1e231]: Time
+          - strong [ref=f1e232]: 1:30
+      - generic:
+        - generic: ◇ Call · 0/5
+        - generic: ◇ Call · 0/5
+        - generic: ◇ Call · 0/5
+      - generic [ref=f1e79]:
+        - button "Select a creature to read its inherited traits." [ref=f1e233] [cursor=pointer]:
+          - generic [ref=f1e234]: "1"
+          - text: Observe
+        - button "Restore food and accelerate growth for 10 seconds." [ref=f1e237] [cursor=pointer]:
+          - generic [ref=f1e238]: "2"
+          - text: Bloom 16
+        - button "Call 5 grazers to a stone. Keep them nearby for 14 seconds." [ref=f1e241] [cursor=pointer]:
+          - generic [ref=f1e242]: "3"
+          - text: Call 24
+        - button "Shield a meadow and its herd from weather for 24 seconds." [ref=f1e245] [cursor=pointer]:
+          - generic [ref=f1e246]: "4"
+          - text: Ward 30
+        - button "Improve frost tolerance, speed and energy in the herd." [ref=f1e249] [cursor=pointer]:
+          - generic [ref=f1e250]: "5"
+          - text: Adapt 36
+        - button "Remove grazers in a small area to reduce competition." [ref=f1e253] [cursor=pointer]:
+          - generic [ref=f1e254]: "6"
+          - text: Smite 20
+      - generic: Call 5 grazers to a stone. Keep them nearby for 14 seconds.
+      - generic [ref=f1e104]:
+        - button "Freeze time" [ref=f1e257] [cursor=pointer]: Ⅱ
+        - button "1 times speed" [ref=f1e258] [cursor=pointer]: 1×
+        - button "2 times speed" [ref=f1e259] [cursor=pointer]: 2×
+        - button "5 times speed" [ref=f1e260] [cursor=pointer]: 5×
+    - generic:
+      - button "Mute" [ref=f1e261] [cursor=pointer]
+      - button "Fullscreen" [ref=f1e264] [cursor=pointer]
+      - button "Pause menu" [ref=f1e267] [cursor=pointer]
+    - article [ref=f1e23]:
+      - generic [ref=f1e270]: Island 02
+      - heading "The long thirst" [level=2] [ref=f1e271]
+      - paragraph [ref=f1e272]: Awaken three stones and survive two droughts. You have 90 seconds.
+      - separator [ref=f1e273]
+      - paragraph [ref=f1e274]: Call is selected. Click a gold stone to draw nearby grazers. Keep 5 inside its ring for 14 seconds. Use Bloom to keep them fed.
+      - paragraph [ref=f1e275]: Use Ward before drought strikes at 28 seconds. Bloom revives dry ground.
+      - button "Enter the garden" [ref=f1e276] [cursor=pointer]

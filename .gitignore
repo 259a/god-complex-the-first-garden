@@ -1,6 +1,4 @@
 node_modules/
-Source/Tests/
-*.part
 *.log
 .env*
 .DS_Store

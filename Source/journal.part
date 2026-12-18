@@ -1,0 +1,84 @@
+let follow=false,route=false,sceneChoice=null,spoken=false
+const placeNames=['Mill','Lantern','Orchard','Dye house','Gate','Ferry']
+function markPlaces(){
+ $('places').innerHTML=sites.map((v,i)=>v?btn('✧ '+placeNames[i],'visit'+i,'landmark',places[i][0]):'').join('')
+}
+function locate(){
+ $('places').hidden=tool!==0
+ if(tool!==0)return
+ let zoom=Number(getComputedStyle($('play')).zoom)||1
+ for(let el of $('places').children){
+ let i=+el.dataset.do.at(-1),p=sites[i],[x,y]=screen(p.x,p.y+[3.7,2.2,2.2,2.2,2.9,2.6][i],p.z)
+ el.style.left=x/zoom+'px';el.style.top=y/zoom+'px'
+ el.classList.toggle('spent',s.used[i]>s.time)
+ }}
+function report(){
+ let list=s.samples,plot=[['i','#356d67'],['e','#bd511f']].map(([key,c])=>'<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+list.map((a,i)=>[4+i*390/Math.max(1,list.length-1),89-a[key]*.45].join(',')).join(' ')+'"/>').join('')
+ book('Island chronicles','<p>'+census(s)+'</p><svg viewBox="0 0 400 94" style="width:100%"><path d="M3 3V90H397M3 45H397" stroke="#78533c55" fill="none"/>'+plot+'</svg><small style="color:#356d67">Ivory &nbsp; <b>Ember</b> · Last '+Math.round(s.time-(list[0]?.t||0))+'s</small><hr>'+btn('Return','close','prime')+btn('Read aloud','narrate')+btn('Places','map')+'<hr>'+s.history.slice().reverse().map(o=>'<p><b>'+Math.floor(o.time)+'s</b> &nbsp; '+o.line+'</p>').join(''),'Day '+(Math.floor(s.time/45)+1)+' · '+s.births+' births · '+s.deaths+' deaths')
+}
+function narrate(){
+ let speech=window.speechSynthesis,v=speech?.getVoices().find(x=>x.localService&&x.lang.startsWith('en'))
+ if(!v){$('page').insertAdjacentHTML('afterbegin','<small>No local English voice available.</small>');return}
+ speech.cancel();let u=new SpeechSynthesisUtterance(s.history.slice(-4).map(a=>a.line).join(' ')+'. '+census(s));u.voice=v;u.rate=.94;speech.speak(u);spoken=true
+}
+function mapBook(){
+ book('Island paths','<p>Visit a landmark to ask for help. Each place needs 45 seconds to recover. Use Observe to find it on the island.</p>'+sites.map((p,i)=>p?'<hr>'+btn(places[i][0],'visit'+i)+(s.used[i]>s.time?' · '+Math.ceil(s.used[i]-s.time)+'s':' · ready'):'').join('')+'<hr>'+btn('Return','close','prime'),'The first garden')
+}
+function encounter(i=-1){
+ const place=i>=0,ev=place?places[i]:events[eventId(s)]
+ sceneChoice={i,ev}
+ let wait=Math.ceil(s.used[i]-s.time),options=ev.slice(2).map(([name,desc,id],j)=>btn(name,'decide'+j,j?'':'prime')+'<p>'+desc+(id==='power'?' Current essence '+Math.floor(s.power)+'/100.':'')+'</p>').join('')
+ book(ev[0],'<p>'+ev[1]+'</p><hr>'+(wait>0?'<p>Ready again in '+wait+' seconds.</p>':options)+'<hr>'+btn(place?'Leave':'Let it pass',place?'close':'pass'),place?'Island paths · '+placeNames[i]:'A turning point · Time paused')
+}
+function resolve(j){
+ if(!sceneChoice)return
+ let {i,ev}=sceneChoice;sceneChoice=null
+ let choice=ev[2+j],id=choice?.[2]
+ if(j!==-1)apply(s,id)
+ if(i<0){s.next=s.time+36;s.decisions++}
+ else{s.used[i]=s.time+45;let p=sites[i];burst(p.x,p.z,1)}
+ let text=ev[0]+' — '+(j===-1?'The moment passed.':choice[0]+'.')
+ note(s,text);if(j!==-1){s.gifts=(s.gifts||0)+1;chord([330,494,659])}
+ $('book').hidden=true;toast(text);hud();save()
+}
+function tickStory(was){
+ record(s)
+ if(storm(s)!==was)note(s,storm(s)?(climate(s)===1?'Drought reached the island.':'Frost covered the meadows.'):'The skies cleared.')
+ if(s.time%45===0)note(s,seasons[season(s)]+' began with '+s.herd.length+' grazers.')
+ if(s.time>=s.next&&!s.end&&!$('ui').hidden){
+ if(s.level===6&&data.quiet){s.next=s.time+36;return false}
+ chord([392,523,659]);encounter();return true}
+ return false
+}
+function creaturePanel(a){
+ let box=$('inspect')
+ if(!a||tool!==0){box.hidden=true;return}
+ if(box.dataset.id!==String(a.id)||box.hidden){
+ box.dataset.id=a.id;box.hidden=false
+ box.innerHTML='<small id="who"></small><h3 id="act"></h3><p id="traits"></p>'+btn('Follow','follow')+btn('Guide','guideTo')+'<br>'+btn('Feed · 5','feed')+btn('Release','dismiss')
+ }
+ $('who').textContent=(a.k?'Ember':'Ivory')+' #'+a.id+' · Gen. '+a.g
+ $('act').textContent=route?'Pick a meadow':a.activity||'Resting'
+ $('traits').innerHTML='Age '+(a.age|0)+' · Energy '+Math.max(0,a.e|0)+'%<br>Speed '+a.speed.toFixed(2)+' · Frost '+(a.cold*100|0)+'%<br>'+(a.parent?'Parent #'+a.parent:'Founder')+' · '+s.herd.filter(b=>b.parent===a.id).length+' living young'
+ box.querySelector('[data-do=follow]').textContent=follow?'Unfollow':'Follow'
+}
+function interact(a){
+ if(spoken&&a!=='narrate'){speechSynthesis.cancel();spoken=false}
+ if(a==='journal')report()
+ if(a==='narrate')narrate()
+ if(a==='map')mapBook()
+ if(a.startsWith('visit'))encounter(+a.at(-1))
+ if(a.startsWith('decide'))resolve(+a.at(-1))
+ if(a==='pass')resolve(-1)
+ if(a==='quiet'){data.quiet=!data.quiet;store();pause()}
+ if(a==='follow'){follow=!follow;if(follow){goal.width=12;goal.pitch=.58}else reset()}
+ if(a==='guideTo'){route=true;follow=false;toast('Click a meadow to guide this grazer')}
+ if(a==='dismiss'){if(follow)reset();follow=route=false;selected=null;$('inspect').hidden=true}
+ if(a==='feed'){
+ let b=s.herd.find(v=>v.id===selected)
+ if(!b)return
+ if(s.power<5&&s.level!==6)return toast('Need 5 essence')
+ if(s.level!==6)s.power-=5
+ b.e=100;burst(b.x,b.z,1);s.fed=true;toast('Fed grazer #'+b.id)}
+}
+

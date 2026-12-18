@@ -1,0 +1,76 @@
+let atlasImage=''
+const stops=[['West ranch',-24,6,20],['First garden',0,2,42],['East ranch',24,6,20],['Summit',0,-6,17],['Bird isle',0,-20,16],['Whole map',0,-3,88]]
+function travel(i){
+ let [,x,z,w]=stops[i]
+ follow=route=false;selected=null;$('inspect').hidden=true
+ Object.assign(goal,{x,z,y:i===3?6:1.5,width:Math.max(w,w*innerWidth/innerHeight*.53),pitch:i===3?.82:1.05,angle:0})
+ select(i===1?2:0);$('book').hidden=true
+}
+function bakeMap(){
+ let c=document.createElement('canvas');c.width=460;c.height=282
+ let g=c.getContext('2d')
+ for(let i=0;i<460;i+=2)for(let j=0;j<282;j+=2){
+ let y=elevation((i-230)/6,(j-166)/6)
+ g.fillStyle=y<-.95?'#14485a':y<.08?'#33827d':y<.5?'#ebc07d':y<1.5?'#a7ab54':y<2.6?'#557e45':y<4.8?'#836b4e':'#fff3ce';g.fillRect(i,j,2,2)}
+ g.strokeStyle='#ffe9af';g.setLineDash([4,4]);g.beginPath();g.moveTo(86,202);g.lineTo(230,182);g.lineTo(374,202);g.moveTo(230,182);g.lineTo(230,46);g.stroke()
+ atlasImage=c.toDataURL()
+}
+function atlasBook(){
+ let focus=['cow','sheep','Farmer','Mountaineer','bird']
+ let pins=stops.slice(0,5).map(([name,x,z],i)=>'<button class="pin" style="left:'+((230+6*x)/4.6)+'%;top:'+((166+6*z)/2.82)+'%" data-do="go'+i+'">'+name+'</button>').join('')
+ book('The living coast','<div id="landchart"><img alt="Map of the archipelago" src="'+atlasImage+'">'+pins+'</div>'+btn('Whole map','go5')+btn('Places','map')+btn('Return','close')+'<hr><small>Follow a life</small>'+focus.map((name,i)=>btn(['Cow','Sheep','Farmer','Climber','Bird'][i],'track'+name)).join('')+'<hr><small>Stores · '+s.milk+' milk · '+s.wool+' wool</small><p>Collect milk and wool in Observe. A delivery of two each shelters both wild herds for 22 seconds.</p>'+btn('Make delivery','deliver','prime')+btn('Collect ready goods','gather'),'Travel · Tab')
+}
+function delivery(){
+ if(s.milk<2||s.wool<2){$('page').querySelector('p').textContent='Need two milk and two wool. Try collecting ready goods or wait for the animals to produce more.';return}
+ s.milk-=2;s.wool-=2;s.deliveries++;apply(s,'ivory');apply(s,'ember')
+ $('book').hidden=true;note(s,'The ranches supplied milk and wool to shelter both wild herds.');toast('Both herds fed and sheltered · 22s');chord([330,494,660]);save()
+}
+function gather(list){
+ let m=0,w=0
+ for(let a of list)if(a.ready){if(a.product==='milk')m+=a.collect();else w+=a.collect()}
+ if(m+w){s.milk+=m;s.wool+=w;note(s,'The ranches yielded '+m+' milk and '+w+' wool.');tone(660);save()}
+ return m+w
+}
+function residentPanel(b){
+ let el=$('inspect'),id='resident'+selected
+ if(el.hidden||el.dataset.id!==id){
+ el.hidden=false;el.dataset.id=id
+ el.innerHTML='<small>'+b.kind+' · '+b.name+'</small><h3 id="act"></h3><p id="traits"></p>'+btn('Follow','follow')+btn('Offer food','offer')+'<br>'+(b.product?btn('Collect '+b.product,'collect')+' ':'')+btn('Release','dismiss')}
+ $('act').textContent=b.activity
+ $('traits').innerHTML='Energy '+Math.round(b.energy)+'%'+(b.product?'<br>'+b.product+' · '+(b.ready?'Ready':Math.floor(b.progress*100)+'%'):'')+(b.fedUntil>fx?'<br>Fed · '+Math.ceil(b.fedUntil-fx)+'s':'')
+ let f=el.querySelector('[data-do=follow]');f.textContent=follow?'Unfollow':'Follow';f.setAttribute('aria-label',f.textContent)
+}
+function chooseResident(i,track){
+ if(i<0)return
+ $('book').hidden=true;select(0);selected=-1-i;route=false;follow=track;s.inspected=true
+ if(track){goal.width=10;goal.pitch=.76;goal.angle=0}
+ residentPanel(residents[i])
+}
+function residentAction(a){
+ if(a==='atlas')atlasBook()
+ if(/^go[0-5]$/.test(a))travel(+a[2])
+ if(a.startsWith('track')){
+ let choices=residents.map((v,i)=>v.kind===a.slice(5)?i:-1).filter(v=>v>=0)
+ if(choices.length)chooseResident(choices[(choices.indexOf(-selected-1)+1)%choices.length],true)
+ }
+ if(a==='deliver')delivery()
+ if(a==='gather'){let n=gather(residents);atlasBook();$('page').querySelector('p').textContent=n?'Collected '+n+' goods. Trade two milk and two wool to protect both herds.':'Nothing ready yet. Feed livestock to speed production.'}
+ const b=residents[-selected-1]
+ if(!b)return
+ if(a==='collect'){let n=gather([b]);toast(n?'Stores · '+s.milk+' milk · '+s.wool+' wool':'Still producing '+b.product)}
+ if(a==='offer'){
+ if(s.level!==6&&s.power<5)return toast('Need 5 essence')
+ if(s.level!==6)s.power-=5
+ b.energy=Math.min(100,b.energy+30);b.fedUntil=fx+20;toast(b.name+' received food · 20s');tone(560);s.fed=true}
+}
+function point(x,y){
+ if(!tool&&!route){
+ let best=24,index=-1
+ residents.forEach((a,i)=>{
+ let [u,v]=screen(a.x,(a.y??elevation(a.x,a.z))+(a.kind==='bird'?0:.42),a.z)
+ let d=Math.hypot(x-u,y-v)
+ if(d<best){best=d;index=i}})
+ if(index!==-1)return chooseResident(index,false)}
+ use(target(x,y))
+}
+

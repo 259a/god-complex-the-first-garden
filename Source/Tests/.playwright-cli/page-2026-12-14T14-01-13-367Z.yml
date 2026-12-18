@@ -1,0 +1,17 @@
+- generic [active]:
+  - main:
+    - generic:
+      - generic:
+        - heading "God Complex" [level=1]:
+          - img "God Complex"
+        - generic: The First Garden
+        - generic:
+          - button "Continue" [ref=f3e2] [cursor=pointer]
+          - button "Campaign" [ref=f3e3] [cursor=pointer]
+          - button "Free creation" [ref=f3e4] [cursor=pointer]
+          - button "Field guide" [ref=f3e5] [cursor=pointer]
+          - button "Achievements · 3/11" [ref=f3e6] [cursor=pointer]
+    - generic:
+      - button "Mute" [ref=f3e7] [cursor=pointer]
+      - button "Fullscreen" [ref=f3e10] [cursor=pointer]
+    - text: ✴

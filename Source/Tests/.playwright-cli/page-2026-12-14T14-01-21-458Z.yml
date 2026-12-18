@@ -1,0 +1,61 @@
+- generic [active]:
+  - main:
+    - generic:
+      - generic:
+        - generic: Island 02 • 0 / 3 stones
+        - heading "The long thirst" [level=3]
+        - paragraph: Awaken three stones and survive two droughts.
+        - generic: Spring · Day 1 · 10:57
+        - text: Drought in 27s
+      - generic:
+        - img:
+          - generic: 1:29
+      - generic:
+        - generic:
+          - generic:
+            - text: "92"
+            - generic: Essence
+          - generic:
+            - text: "2"
+            - generic: Gen.
+        - generic:
+          - generic:
+            - text: "16"
+            - generic: Ivory
+          - generic:
+            - text: "19"
+            - generic: Ember
+      - generic:
+        - generic: ◇ Call · 2/5
+        - generic: ◇ Call · 5/5
+        - generic: ◇ Call · 0/5
+      - generic:
+        - button "Select a creature to read its inherited traits." [ref=f3e13] [cursor=pointer]:
+          - generic [ref=f3e14]: "1"
+          - text: Observe
+        - button "Restore food and accelerate growth for 10 seconds." [ref=f3e17] [cursor=pointer]:
+          - generic [ref=f3e18]: "2"
+          - text: Bloom 16
+        - button "Call 5 grazers to a stone. Keep them nearby for 14 seconds." [ref=f3e21] [cursor=pointer]:
+          - generic [ref=f3e22]: "3"
+          - text: Call 24
+        - button "Shield a meadow and its herd from weather for 24 seconds." [ref=f3e25] [cursor=pointer]:
+          - generic [ref=f3e26]: "4"
+          - text: Ward 30
+        - button "Improve frost tolerance, speed and energy in the herd." [ref=f3e29] [cursor=pointer]:
+          - generic [ref=f3e30]: "5"
+          - text: Adapt 36
+        - button "Remove grazers in a small area to reduce competition." [ref=f3e33] [cursor=pointer]:
+          - generic [ref=f3e34]: "6"
+          - text: Smite 20
+      - generic: Call 5 grazers to a stone. Keep them nearby for 14 seconds.
+      - generic:
+        - button "Freeze time" [ref=f3e37] [cursor=pointer]: Ⅱ
+        - button "1 times speed" [ref=f3e38] [cursor=pointer]: 1×
+        - button "2 times speed" [ref=f3e39] [cursor=pointer]: 2×
+        - button "5 times speed" [ref=f3e40] [cursor=pointer]: 5×
+    - generic:
+      - button "Mute" [ref=f3e41] [cursor=pointer]
+      - button "Fullscreen" [ref=f3e44] [cursor=pointer]
+      - button "Pause menu" [ref=f3e47] [cursor=pointer]
+    - text: ✴

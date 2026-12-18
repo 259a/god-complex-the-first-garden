@@ -1,0 +1,57 @@
+- generic [active]:
+  - main:
+    - generic:
+      - generic [ref=f1e58]:
+        - generic [ref=f1e144]: Island 01 • 0 / 2 stones
+        - heading "First light" [level=3] [ref=f1e145]
+        - paragraph [ref=f1e146]: Awaken two stones before the last sunset.
+        - generic [ref=f1e147]: Spring · Day 1 · 10:12
+      - generic [ref=f1e63]:
+        - generic [ref=f1e148]:
+          - generic [ref=f1e149]: Essence
+          - strong [ref=f1e150]: "90"
+        - generic [ref=f1e151]:
+          - generic [ref=f1e152]: Ivory
+          - strong [ref=f1e153]: "16"
+        - generic [ref=f1e154]:
+          - generic [ref=f1e155]: Ember
+          - strong [ref=f1e156]: "16"
+        - generic [ref=f1e157]:
+          - generic [ref=f1e158]: Gen
+          - strong [ref=f1e159]: "1"
+        - generic [ref=f1e160]:
+          - generic [ref=f1e161]: Time
+          - strong [ref=f1e162]: 2:30
+      - generic:
+        - generic: ◇ Call · 1/5
+        - generic: ◇ Call · 3/5
+        - generic: ◇ Call · 0/5
+      - generic [ref=f1e79]:
+        - button "Select a creature to read its inherited traits." [ref=f1e80] [cursor=pointer]:
+          - generic [ref=f1e81]: "1"
+          - text: Observe
+        - button "Restore food and accelerate growth for 10 seconds." [ref=f1e84] [cursor=pointer]:
+          - generic [ref=f1e85]: "2"
+          - text: Bloom 16
+        - button "Call 5 grazers to a stone. Keep them nearby for 14 seconds." [ref=f1e88] [cursor=pointer]:
+          - generic [ref=f1e89]: "3"
+          - text: Call 24
+        - button "Shield a meadow and its herd from weather for 24 seconds." [ref=f1e92] [cursor=pointer]:
+          - generic [ref=f1e93]: "4"
+          - text: Ward 30
+        - button "Improve frost tolerance, speed and energy in the herd." [ref=f1e96] [cursor=pointer]:
+          - generic [ref=f1e97]: "5"
+          - text: Adapt 36
+        - button "Remove grazers in a small area to reduce competition." [ref=f1e100] [cursor=pointer]:
+          - generic [ref=f1e101]: "6"
+          - text: Smite 20
+      - generic: Call 5 grazers to a stone. Keep them nearby for 14 seconds.
+      - generic [ref=f1e104]:
+        - button "Freeze time" [ref=f1e105] [cursor=pointer]: Ⅱ
+        - button "1 times speed" [ref=f1e106] [cursor=pointer]: 1×
+        - button "2 times speed" [ref=f1e107] [cursor=pointer]: 2×
+        - button "5 times speed" [ref=f1e108] [cursor=pointer]: 5×
+    - generic:
+      - button "Mute" [ref=f1e109] [cursor=pointer]
+      - button "Fullscreen" [ref=f1e112] [cursor=pointer]
+      - button "Pause menu" [ref=f1e115] [cursor=pointer]

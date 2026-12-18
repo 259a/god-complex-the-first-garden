@@ -1,0 +1,17 @@
+- generic [active]:
+  - main:
+    - generic:
+      - generic: Genesis / 01
+      - generic [ref=f2e2]:
+        - heading "GOD COMPLEX" [level=1] [ref=f2e3]: GODCOMPLEX
+        - generic [ref=f2e4]: The First Garden
+        - generic [ref=f2e5]:
+          - button "Continue" [ref=f2e6] [cursor=pointer]
+          - button "Campaign" [ref=f2e9] [cursor=pointer]
+          - button "Free creation" [ref=f2e12] [cursor=pointer]
+          - button "Field guide" [ref=f2e15] [cursor=pointer]
+          - button "Achievements · 3/11" [ref=f2e18] [cursor=pointer]
+      - generic: Vol. I / The living archipelago
+    - generic:
+      - button "Mute" [ref=f2e19] [cursor=pointer]
+      - button "Fullscreen" [ref=f2e22] [cursor=pointer]
