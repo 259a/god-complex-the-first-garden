@@ -1,0 +1,16 @@
+{
+  "name": "snowline-dispatch",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node transmissionTest.mjs && node driveTest.mjs && node doorsTest.mjs && node porterTest.mjs && node thawTest.mjs && node countyTest.mjs",
+    "test:browser": "npm run build && node switchcheck.cjs && node motioncheck.cjs && node dispatchcheck.cjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@playwright/cli": "^0.1.26",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "three": "^0.174.0"
+  }
+}

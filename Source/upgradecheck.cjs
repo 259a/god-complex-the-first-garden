@@ -1,0 +1,31 @@
+const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{
+let browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+let page=await browser.newPage({viewport:{width:1024,height:680},offline:true})
+let errors=[]
+page.on('pageerror',e=>{console.error(e);errors.push(String(e))})
+page.on('console',e=>{if(['error','warning'].includes(e.type()))console.log(e.text().slice(0,1300));if(e.type()==='error')errors.push(e.text())})
+page.setDefaultTimeout(55000)
+let click=async name=>page.getByRole('button',{name,exact:true}).click()
+let choose=async key=>page.locator('[data-key="'+key+'"]:visible').last().click()
+let shot=async title=>{await page.waitForTimeout(700);await page.screenshot({path:'Tests/'+title+'.png'});console.log(title)}
+await page.goto(pathToFileURL(require('path').resolve('../God Complex.html')).href)
+let use=async k=>page.locator('[data-sh="'+k+'"]:visible').click()
+let key=async k=>page.keyboard.press(k)
+const start=()=>click('Sunday Hill Ranch')
+await page.evaluate(()=>localStorage.setItem('gc.sundayHillRanch.1',JSON.stringify({coins:25000,started:true,harvests:20})))
+await start();await key('b')
+await use('buy-mill')
+assert.match(await page.locator('.finalLine').innerText(),/Requires/)
+for(const id of ['lot','lot','lot','machine','machine','machine','machine','irrigation','speed','engine','market','rake','twine','sweep','press','brand','clock','prize','fair','mill'])await use('buy-'+id)
+await shot('ranch-max')
+assert.equal(await page.locator('.built').count(),21)
+await use('resume');await shot('ranch-mill')
+await key('Escape');await use('leave')
+await start();await key('b')
+assert.equal(await page.locator('.built').count(),21)
+assert.deepEqual(errors,[])
+console.log('PASS')
+}finally{await browser.close()}
+})()

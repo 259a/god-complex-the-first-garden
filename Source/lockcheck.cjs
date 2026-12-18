@@ -1,0 +1,36 @@
+const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{
+let browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+let page=await browser.newPage({viewport:{width:1024,height:680},offline:true})
+let errors=[]
+page.on('pageerror',e=>{console.error(e);errors.push(String(e))})
+page.on('console',e=>{if(['error','warning'].includes(e.type()))console.log(e.text().slice(0,1300));if(e.type()==='error')errors.push(e.text())})
+page.setDefaultTimeout(55000)
+let click=async name=>page.getByRole('button',{name,exact:true}).click()
+let choose=async key=>page.locator('[data-key="'+key+'"]:visible').last().click()
+let shot=async title=>{await page.waitForTimeout(700);await page.screenshot({path:'Tests/'+title+'.png'});console.log(title)}
+await page.goto(pathToFileURL(require('path').resolve('../God Complex.html')).href)
+let use=async k=>page.locator('[data-sh="'+k+'"]:visible').click()
+let key=async k=>page.keyboard.press(k)
+const lock=async on=>page.waitForFunction(yes=>!!document.pointerLockElement===yes,on,{timeout:4800})
+await click('Sunday Hill Ranch');await use('resume');await lock(true)
+console.log('locked')
+await page.mouse.move(500,344);await page.mouse.move(610,342,{steps:5});await key('Tab');await lock(false);await key('Tab');await lock(true)
+await key('b');await lock(false);await use('resume');await lock(true)
+console.log('Tab and store')
+await key('g');await lock(false);await use('to-4');await lock(true)
+await page.mouse.down();await page.mouse.down({button:'right'});await page.mouse.up({button:'right'});await page.mouse.up()
+await page.waitForTimeout(700)
+assert.doesNotMatch(await page.locator('#shPrompt').innerText(),/Lead |Release to rope/)
+await page.mouse.down();await shot('lasso-mouse');console.log(await page.locator('#shPrompt').innerText())
+await page.mouse.up();await page.waitForTimeout(1500)
+console.log(await page.locator('#shPrompt').innerText())
+await page.mouse.click(460,340);await key('q');await shot('locked-draw')
+await key('Escape');await lock(false)
+await use('leave')
+assert.deepEqual(errors,[])
+console.log('PASS')
+}finally{await browser.close()}
+})()
+

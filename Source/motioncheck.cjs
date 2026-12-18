@@ -1,0 +1,53 @@
+const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{
+let browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+let page=await browser.newPage({viewport:{width:1024,height:680},offline:true})
+let errors=[]
+page.on('pageerror',e=>{console.error(e);errors.push(String(e))})
+page.on('console',e=>{if(['error','warning'].includes(e.type()))console.log(e.text().slice(0,1300));if(e.type()==='error')errors.push(e.text())})
+page.setDefaultTimeout(55000)
+let click=async name=>page.getByRole('button',{name,exact:true}).click()
+let choose=async key=>page.locator('[data-key="'+key+'"]:visible').last().click()
+let shot=async title=>{await page.waitForTimeout(700);await page.screenshot({path:'Tests/'+title+'.png'});console.log(title)}
+await page.goto(pathToFileURL(require('path').resolve('../God Complex.html')).href)
+let use=async k=>page.locator('[data-sh="'+k+'"]:visible').click()
+let key=async k=>page.keyboard.press(k)
+
+use=async k=>page.locator('button[data-frost="'+k+'"]:visible').click()
+
+use=async k=>page.locator('button[data-run="'+k+'"]:visible').click()
+await shot('dispatch-menu');await click('Snowline Dispatch');await shot('dispatch-title')
+await use('play')
+
+
+const lock=async on=>page.waitForFunction(x=>!!document.pointerLockElement===x,on,{timeout:5000})
+const done=async()=>page.waitForSelector('#snowline:not(.acting) footer:visible')
+const snap=async name=>page.screenshot({path:'Tests/'+name+'.png'})
+await lock(true);await shot('front')
+await page.mouse.move(400,300);await page.mouse.move(694,300,{steps:4});await shot('cab-look')
+await key('z');await key('Tab');await lock(false);await key('Tab');await lock(true)
+await key('m');await lock(false);await key('m');await lock(true)
+console.log('PASS lock menu')
+await key('g');await key('f')
+await page.waitForTimeout(510);await snap('open-door');await page.waitForTimeout(540);await snap('step-out');await done();await lock(true)
+await page.keyboard.down('w')
+await page.locator('#snowline footer b').filter({hasText:'Pick up'}).waitFor({timeout:8000})
+await page.keyboard.up('w');await key('e');await page.waitForTimeout(400);await snap('lift')
+await key('Escape');await lock(false);await use('play');await done()
+await shot('held')
+await key('Escape');await use('quit')
+const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('gc.snowline.1')))
+let s=await read()
+console.log(s.carry,s.ride)
+assert.ok(s.carry&&!s.ride)
+await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('gc.snowline.1'));Object.assign(s.p,{x:-3.94,z:0,a:Math.PI/2});s.bed=1;localStorage.setItem('gc.snowline.1',JSON.stringify(s))})
+await click('Snowline Dispatch');await use('play');await lock(true)
+await key('e');await page.waitForTimeout(630);await snap('bed-place');await done()
+await key('f');await page.waitForTimeout(1710);await snap('climb-in');await done()
+await lock(true);await shot('returned')
+await key('Escape');await use('quit')
+s=await read();assert.ok(s.ride&&s.loaded&&s.bed===2&&!s.carry)
+assert.deepEqual(errors,[]);console.log('PASS')
+}finally{await browser.close()}
+})()

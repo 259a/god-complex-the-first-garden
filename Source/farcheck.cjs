@@ -1,0 +1,30 @@
+const {chromium}=require('playwright'),{pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{
+let browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+let page=await browser.newPage({viewport:{width:1280,height:800},offline:true})
+let errors=[]
+page.on('pageerror',e=>{console.error(e);errors.push(String(e))})
+page.on('console',e=>{if(['error','warning'].includes(e.type()))console.log(e.text().slice(0,1300));if(e.type()==='error')errors.push(e.text())})
+page.setDefaultTimeout(14000)
+let click=async name=>page.getByRole('button',{name,exact:true}).click()
+let choose=async key=>page.locator('[data-key="'+key+'"]:visible').last().click()
+let shot=async title=>{await page.waitForTimeout(700);await page.screenshot({path:'Tests/'+title+'.png'});console.log(title)}
+await page.goto(pathToFileURL(require('path').resolve('../God Complex.html')).href)
+await click('Explore globe')
+await shot('globe')
+await page.mouse.click(780,355)
+await shot('landing')
+await choose('far');await choose('mark');await shot('pins');await choose('close')
+await page.keyboard.down('Shift');await page.keyboard.down('d');await page.waitForTimeout(2800);await page.keyboard.up('d');await page.keyboard.up('Shift');await shot('traverse')
+await choose('far');await choose('discover');await shot('land')
+await choose('orbit');await choose('generate');await shot('other')
+await choose('discover');await shot('wild')
+await choose('far');await choose('bookmark0');await shot('back')
+await choose('list');await choose('sea');await shot('census')
+await choose('whoWhale');await shot('feeding');await choose('dive');await shot('undersea');await choose('eyes');await shot('underpov');await choose('dive')
+await choose('list');await choose('whoSailor');await shot('sail')
+await choose('exit')
+assert.deepEqual(errors,[])
+}finally{await browser.close()}
+})()

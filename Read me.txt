@@ -1,0 +1,190 @@
+GOD COMPLEX   /   The First Garden
+
+Open God Complex.html in Chrome or Edge. No server or internet connection needed.
+Keep using the same file and browser profile for your local saves.
+
+SNOWLINE DISPATCH
+A separate delivery career in the Last Thaw valley. Your survival save stays separate.
+At Ember Lodge press G to lower the gate, then F to step out. Walk with WASD.
+Mouse look locks automatically in the cab and on foot. Tab toggles the cursor.
+Click the scene to recapture. Z faces forward in the cab. Esc pauses and frees
+the cursor. If capture is denied, drag to look. On foot the arrows also turn.
+Allow the driver to finish climbing or lifting before the next interaction.
+Follow the green diamond. Press E near the
+stockpile to take a crate, then E at the tailgate to place it. Repeat for both.
+F returns to the cab when near the truck. T straps cargo and G shuts the gate.
+At the next zone stop, G opens the gate, T unstraps, F exits. Take each crate
+from the bed to the recipient with E. The second handoff pays for the delivery.
+The first route goes east. Pass on the left of the striped barricade.
+
+Look down inside the cab. Aim at a switch and click or press E. Click the
+shifter to shift up, right-click to shift down. Tab allows direct cursor use.
+Use [ and ] to change gears. In manual, W applies throttle in the selected gear,
+including reverse. S brakes. U returns to automatic. H toggles the handbrake.
+I toggles ignition, J hazards, N horn and Y defrost.
+V cycles cab, chase and hood views. P cycles low, high and off for the wipers.
+Three mirrors show live views in the cab. Q looks behind. L toggles headlights.
+W accelerates, A/D steer, S brakes then reverses, R reverses. Shift boosts,
+Space brakes. The chase and hood views turn around when backing up.
+C inspects the truck while parked. M shows the map. B opens the garage.
+Esc pauses and lets you save and exit. A carried crate stays with you on reload.
+
+LAST THAW
+Choose Last Thaw for a separate expedition. The 3D collection lets you rotate
+through the cast, truck, supplies, landmarks and snowy pine.
+The three preparation days last 90 real seconds total. Each night lasts 36
+seconds. Protect yourself and Ember Lodge through five nights, recruit at least
+two people, search Relay 9 for its coil, and build a radio. Return to the fire
+and clear the infected for rescue. Esc pauses. Rewind replaces only this save.
+
+WASD moves, Shift runs, wheel zooms. E searches a gold cache. E again recruits
+for 1 food. The six landmark buildings have additional supplies inside. Enter
+through the center of the south wall. Caches refill at dawn.
+M opens the route map. Select a destination to track it. Reopen M to see the
+walking path. Watch for wrecks and blocked roads. F gets in and out of the
+red pickup. Steer with WASD. Brake with Space. Fuel also keeps the fire lit.
+Hold Space or left click on foot for automatic targeting. Close combat saves
+ammo. H uses medicine. B assigns jobs and builds upgrades near the fire.
+The crew needs food at dawn. A grower can work the glasshouse south of camp.
+
+SUNDAY HILL RANCH
+Choose Sunday Hill Ranch from the main menu. It has a separate local save.
+Move with WASD, hold Shift to run, jump with Space and ride or dismount with R.
+Move the mouse to look and scroll to zoom. Tab frees or captures the cursor. Esc pauses.
+If mouse capture is unavailable, drag to look and hold L for the rope.
+Use E by the field to water, harvest or plant. Press B to buy a combine or expand.
+Follow the road around the fields to gather hay. Chain pickups within 2.5 seconds
+for up to 4x pay. Bales return in 32 seconds. Orders pay automatically as you play.
+Press B to see all five upgrade lines. Red means affordable. Click a locked item
+to see prerequisites. Complete the lines to build Sunday Mill behind the wheat.
+While the game is closed, combines earn 25% of normal income for up to 30 minutes.
+N opens the county office. Buy Red Mesa, Coyote Flats and Willow Bend for four
+more plots each. Hire a farmhand per property and two cowboys for the home herd.
+Crew fees are paid once. Farmhands plant, water and sell crops, then earn $4 per
+inspection when every plot on their property has a combine. Cowboys earn half
+the cattle rate rounded up. Only combines generate offline income.
+Buy home combines with B and expansion combines with N. Stand on an equipped plot
+and press F to take the wheel. W/S throttle, A/D steer, Shift accelerates, Space
+brakes. Drive through ripe rows to cut 80% for double sale value. Press F to get
+out and return the machine to automatic operation.
+V parks or hitches the rake, wagon and baler. Choosing Equipment yard under G
+also parks them there. Your hay bonuses stay active when the tools are parked.
+Press G to travel and J for the journal. At the west gate, face a cow, hold left click
+and release when the gold ring appears. Right-click cancels the windup. Back through
+the gate with S to lead your catch into the pen. Click again to let go early.
+Press Q for slow motion and click the flying stars for bonus cash.
+
+THE FIRST GARDEN
+Click Campaign and begin First light. Call the golden stones and keep five animals near each one for 14 seconds. Bloom keeps them fed. The field guide explains all six powers.
+
+Drag to orbit, scroll to zoom, WASD to pan, R to recenter.
+1–6 select powers, Space freezes time, H hides the interface.
+Esc opens the journal with timeline slots and a light graphics option.
+Free creation has its own save. Try weather overrides in its journal.
+
+The clock counts down real seconds at 1×. A complete day lasts 45 game seconds. One day advances the season. Births pass on speed and cold tolerance with mutation. Each island supports up to 180 living animals.
+
+Development
+Open the Source folder in a terminal. Use npm ci if rebuilding on another machine. Run node build.cjs, node test.mjs and node offline.cjs. The last test uses Chrome and an isolated profile.
+
+Rendering references
+https://threejs.org/docs/pages/InstancedMesh.html
+https://www.redblobgames.com/maps/terrain-from-noise/
+Three.js is MIT licensed. License included in the game file.
+
+THE LIVING COAST
+
+Choose Free creation and New seed to start with the entire archipelago in view.
+Press Tab to travel or follow a cow, sheep, farmer, mountaineer or bird. Use 1 to observe, then click a resident to inspect, follow or feed them. R returns to the central meadow.
+
+Livestock grow wool or produce milk. Collect from individuals or open Travel to collect all ready goods. Deliver two of each for 22 seconds of shelter for both wild herds. The animals at the ranch are separate from the evolving wild herds counted at the top.
+
+M opens landmarks. J opens the chronicle with a population graph and spoken summaries if a local English voice is installed. Events pause the simulation for a choice. In Free creation, Esc then Quiet garden disables event prompts. H hides the interface.
+
+The world runs while the game is active. When switching windows, use Space to resume if paused.
+To verify daily routines from Source, run node routines.mjs.
+
+TWO MOONS   /   EXPLORE GLOBE
+
+Explore globe opens a rotatable globe. Click a spot on the globe to land there, or select Enter the world for Aster. Drag to rotate. Logbook > Find new land takes you to a distant location. Each globe has a 7,077.888 km equator, longitude wraps, and crossing a pole changes longitude by 180 degrees.
+
+Explore globe > Expeditions takes you to caverns, abandoned mines, a village, mountain springs, a lake, a waterfall, a riverbank, a river mouth, cliffs or the ocean shore. While on land, choose the gold compass marked Explore, then Expeditions. On narrow displays the bottom navigation uses symbols. H hides or restores the interface.
+
+Walk straight through the rock opening on foot. There is no enter button. If riding, press R to dismount first. Use WASD and drag to look. V switches view. Use E beside a crystal to collect it. The arrow points toward the mouth, so follow the passages back toward it and walk up the slope to daylight. Use Expeditions to sell minerals for four coins each. The pouch and depleted deposits persist in this browser. Resume walk restores your underground position. New terrain can change the locations of entrances from older versions.
+
+Start at Headwaters and follow the water through a mountain lake, over the falls and downstream to sea level. The River mouth destination looks along the estuary. Water level and swimming follow the channel, with stronger downstream drift on steeper stretches. Cast with F from a dry bank facing deeper water. Rivers follow generated elevation profiles. Older tidal channels and the ocean stay at sea level.
+
+Small villages follow local family schedules and keep recent household changes in memory for the session. Their residents are separate from the permanent city trade simulation.
+
+Use Shift with WASD for long trips. Explore opens the logbook. Mark here saves coordinates and world seed. Return to one of your last twelve marks, even after creating a new globe. New globe varies the terrain, climate, outposts and offshore wildlife outside Aster. Aster and its economy are shared across seeds. The complete map stays in memory with active trade routes, households, seasons, migration and wildlife populations. Ground-level meshes, individual animals and outposts load nearby. The current globe saves automatically in this browser. The four most recently visited other globes keep their settlements during this session.
+
+Choose Civilizations and click a port or use Next land. Visit takes you to the square. Select a linked settlement under Routes to follow a trade connection. Households shows named residents and their work. Spend the town treasury on orchards for food, a reserve for wildlife, or a festival for morale. The clock keeps running in these pages unless paused.
+
+Walk as Rowan starts at Aster. Walk here or G takes control on the ground. Use WASD, hold Shift to run, drag to turn, scroll to zoom, press Space to jump and V to switch perspective. Swim by walking into water. Press C on flat dry ground for a bedroll and lantern. Choose two hours, eight hours or until local dawn. C wakes you early. Sleeping advances the world and restores energy. G releases the character. Resume walk on the globe restores your last position in this world. Use the Pause button while walking.
+
+Follow a life → Marine census shows the Aster fish populations and food consumption. Choose a whale, shark or tuna and press U to dive, V for POV, N for another animal. Grazing consumes food, predators deplete tuna, and fishing crews bring catches back to shore. New fish join from nurseries as food permits. Trade routes take about five real minutes per leg.
+
+ The simulated country has three ports, two crop farms, two ranches, a pilgrimage trail, a summit and a marine channel.
+
+Tab opens Follow a life. V switches between third-person and POV. N follows the next subject of that kind. H hides the interface. M opens the atlas. Drag to look around. WASD moves the free camera and the wheel changes distance. Space pauses. Esc leaves a view, closes a page or returns to orbit.
+
+Markets lets you buy and sell from any port. Growers sow, water, harvest and carry grain to the market. Ships carry fish, cloth and grain. Stock affects local prices. Sailors, fishers, villagers, pilgrims, climbers and animals have individual activity readouts.
+
+A full day takes one real hour of active simulation at 1× (24:1). One in-game hour takes 150 real seconds. Sky & sea lets you set a different local hour or send a rogue wave toward the shipping channel. Setting the hour advances the global settlements and routes. Detailed Aster actors resume at the new time. Observe the two moons from Look up at midnight.
+
+The globe uses its own browser save for time, balances, inventories, market shipments, crops, livestock and marine state. Some roaming characters restart their routes when reloading. Keep using the same file and browser profile.
+Neural controllers use fixed, hand-tuned weights for farming choices, hunting and escape. Other routines use schedules, flocking, paths, collision checks and rules.
+
+Additional tests from Source
+node planettest.mjs
+node globecheck.cjs
+node expeditiontest.mjs
+node farcheck.cjs
+node societytest.mjs
+node civilcheck.cjs
+node walkcheck.cjs
+
+THE PEOPLE OF TWO MOONS
+Click a resident to follow them, or Shift-click for their own view. In Follow a life, search by name, occupation, town or activity. Choose a name or its POV button. J opens the journal. T tracks up to twelve lives and saves their last known locations. Use V to switch perspective and N to cycle. Drag to look around. Under Civilizations, select Households and click a name to visit that person.
+
+The first twelve residents in each settlement represent persistent households. Work, diet, water, morale, money, relationships and family events advance across the globe. A four-season cycle counts as a family year. The other street residents, Aster specialists and wild animals use lighter routines. Their journal records observed activities. Roaming animals can leave the area before you return.
+
+Additional checks
+node travellertest.mjs
+node lifecheck.cjs
+
+ON THE ROAD
+Explore globe → Walk as Rowan. R or Ride calls Juniper on open ground. Hold Shift to gallop and press Space to jump. V switches to the saddle view. The horse has stamina and dismounts in deep water. Rowan swims automatically. R dismounts on land.
+
+Approach a shore on foot and press F. Watch the float, then press F again when Bite appears. Movement cancels the cast. Catches enter the market hold. Aster tuna come from the existing fish schools. Silver bream use local stocks that replenish over time. Southport is a good starting point.
+
+Explore globe > Civilizations > Visit a home places Rowan at a family doorstep in first person. Press E or click the nearby prompt to open and close doors, talk, offer fish or grain, or pet a stray. Esc closes a conversation. Pets can follow for a while. Friendship with townspeople is saved.
+
+Use WASD to climb the wooden steps in multi-storey houses. Stand beside a mattress on either floor and press C for Sleep in bed. Outdoors this offers a bedroll and lantern. Tower tops and some landmark facades remain decorative. Visit at about 12:30 or 18:25 for cooking and at 13:00 or 19:00 for shared meals. Shifts and family schedules vary.
+
+Tracks left by boots and hooves fade over about a minute. The horizon uses simpler terrain, trees and settlement silhouettes beyond the detailed streets. Grass, moving figures and interiors are drawn closer to Rowan or the observer.
+
+Under Civilizations select Households, then a name. J shows relatives, family bonds, skills, personal decisions and stress. Follow a relative aged six or older when they are represented in the local scene. Infants and younger children remain household records. A new generation inherits family history and can learn a trade.
+
+Individual household policies use two hidden layers with seeded parameters. Wildlife uses recurrent sensory controllers plus movement rules. Both use hand-designed weights and individual state. They do not train on player data. Families advance globally, while detailed animal encounters and character poses run locally.
+
+Additional checks from Source
+node collisiontest.mjs
+node biospheretest.mjs
+node ridingcheck.cjs
+node roomcheck.cjs
+node familycheck.cjs
+node homecheck.mjs
+node homesteadcheck.cjs
+node visitcheck.cjs
+node terraintest.mjs
+node hamlettest.mjs
+node undergroundtest.mjs
+node expeditions.cjs
+node navcheck.cjs
+node watercheck.cjs
+node watershedtest.mjs
+node seamtest.mjs
+node seamcheck.cjs
+
+Inflatable tube with a sun flag — Press T or choose Tube while walking or swimming. It launches in deep water. Use WASD to paddle, Shift to paddle faster, V for first person and T to pack. It packs automatically in shallow water.
